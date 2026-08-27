@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+Hồ Sơ & Sổ Nhật Ký Thiết Bị - MÁY CƯA ỐNG
+</title>
+<style>
+/* =========================================================
+THIẾT LẬP CHUNG
+========================================================= */
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: Arial, sans-serif;
+}
+body {
+background-color: #f4f6f9;
+padding: 20px;
+color: #333;
+}
+.container {
+max-width: 1100px;
+margin: 0 auto;
+background: #fff;
+border-radius: 8px;
+box-shadow:
+0 4px 12px rgba(0,0,0,0.1);
+overflow: hidden;
+}
+/* =========================================================
+HEADER
+========================================================= */
+.header {
+background-color: #004085;
+color: #fff;
+padding: 20px;
+text-align: center;
+text-transform: uppercase;
+}
+.header h2 {
+font-size: 24px;
+margin-bottom: 5px;
+}
+.header p {
+font-size: 13px;
+opacity: 0.9;
+}
+/* =========================================================
+ACCORDION
+========================================================= */
+.accordion-item {
+border-bottom: 1px solid #e0e0e0;
+}
+.accordion-header {
+width: 100%;
+background-color: #f8f9fa;
+border: none;
+outline: none;
+text-align: left;
+padding: 18px 20px;
+font-size: 16px;
+font-weight: bold;
+color: #004085;
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition:
+background-color 0.2s ease;
+}
+.accordion-header:hover {
+background-color: #e9ecef;
+}
+.accordion-header::after {
+content: '\276F';
+font-size: 14px;
+transition:
+transform 0.3s ease;
+}
+.accordion-header.active::after {
+transform:
+rotate(90deg);
+}
+.accordion-content {
+max-height: 0;
+overflow: hidden;
+transition:
+max-height 0.3s ease-out;
+background-color: #fff;
+padding: 0 20px;
+}
+.content-body {
+padding: 20px 0;
+}
+/* =========================================================
+TABLE
+========================================================= */
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th,
+td {
+border: 1px solid #dee2e6;
+padding: 8px;
+text-align: left;
+font-size: 13px;
+}
+th {
+background-color: #f1f3f5;
+text-align: center;
+}
+.tech-specs td:first-child {
+font-weight: bold;
+width: 35%;
+background-color: #fafafa;
+}
+/* =========================================================
+INPUT
+========================================================= */
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+width: 100%;
+padding: 8px;
+border: 1px solid #ccc;
+border-radius: 4px;
+font-size: 13px;
+}
+textarea {
+resize: vertical;
+min-height: 38px;
+}
+/* =========================================================
+BUTTON
+========================================================= */
+.btn {
+background-color: #0056b3;
+color: white;
+border: none;
+padding: 8px 14px;
+border-radius: 4px;
+cursor: pointer;
+margin-top: 10px;
+font-weight: bold;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.btn:hover {
+background-color: #003d80;
+}
+/* =========================================================
+STATUS GUIDE
+========================================================= */
+.status-guide {
+background-color: #e8f4f8;
+border: 1px solid #b8daff;
+border-radius: 4px;
+padding: 8px 12px;
+margin-bottom: 12px;
+font-size: 13px;
+color: #004085;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+}
+.save-indicator {
+font-size: 12px;
+color: #28a745;
+font-weight: bold;
+opacity: 0;
+transition:
+opacity 0.5s ease;
+}
+/* =========================================================
+REPAIR
+========================================================= */
+.repair-form-box {
+background-color: #f8f9fa;
+border: 1px solid #dce2e6;
+border-left: 4px solid #0056b3;
+padding: 15px;
+border-radius: 6px;
+margin-bottom: 20px;
+}
+.repair-grid {
+display: grid;
+grid-template-columns:
+repeat(auto-fit, minmax(200px, 1fr));
+gap: 12px;
+margin-bottom: 12px;
+}
+.badge-status {
+display: inline-block;
+padding: 4px 10px;
+border-radius: 12px;
+font-size: 12px;
+font-weight: bold;
+text-align: center;
+}
+.status-pending {
+background-color: #ffeba8;
+color: #856404;
+border: 1px solid #ffe17d;
+}
+.status-done {
+background-color: #d4edda;
+color: #155724;
+border: 1px solid #c3e6cb;
+}
+.repair-card {
+background: #ffffff;
+border: 1px solid #e0e0e0;
+border-radius: 6px;
+padding: 12px 15px;
+margin-bottom: 10px;
+box-shadow:
+0 2px 4px rgba(0,0,0,0.03);
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.repair-card-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #f0f0f0;
+padding-bottom: 8px;
+}
+/* =========================================================
+HEADER NGÀY TRONG NHẬT KÝ
+========================================================= */
+.day-header {
+text-align: center !important;
+vertical-align: middle;
+}
+.day-header small {
+display: block;
+font-size: 10px;
+color: #555;
+margin-top: 3px;
+}
+/* =========================================================
+KHU VỰC IN
+========================================================= */
+#printArea {
+display: none;
+}
+.print-header {
+display: none;
+}
+.print-signature {
+display: none;
+}
+/* =========================================================
+RESPONSIVE
+========================================================= */
+@media(max-width:700px) {
+body {
+padding: 5px;
+}
+.header h2 {
+font-size: 18px;
+}
+.accordion-header {
+font-size: 14px;
+padding: 15px;
+}
+th,
+td {
+font-size: 11px;
+padding: 6px;
+}
+.repair-card-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+}
+}
+/* =========================================================
+CHẾ ĐỘ IN
+========================================================= */
+@media print {
+@page {
+size: A4 landscape;
+margin: 10mm;
+}
+body {
+background: white !important;
+padding: 0 !important;
+margin: 0 !important;
+}
+body * {
+visibility: hidden;
+}
+#printArea,
+#printArea * {
+visibility: visible;
+}
+#printArea {
+display: block !important;
+position: absolute;
+left: 0;
+top: 0;
+width: 100%;
+background: white;
+}
+.print-header {
+display: block !important;
+text-align: center;
+margin-bottom: 15px;
+}
+.print-header h2 {
+font-size: 18px;
+margin-bottom: 5px;
+text-transform: uppercase;
+}
+.print-header h3 {
+font-size: 16px;
+margin-bottom: 12px;
+}
+.print-info {
+display: flex;
+justify-content: space-between;
+font-size: 12px;
+margin-bottom: 7px;
+}
+#printWeeklyTable {
+width: 100%;
+border-collapse: collapse;
+font-size: 10px;
+}
+#printWeeklyTable th,
+#printWeeklyTable td {
+border: 1px solid #000 !important;
+padding: 5px;
+}
+#printWeeklyTable th {
+background: #eee !important;
+text-align: center;
+}
+#printWeeklyTable td:not(:nth-child(2)) {
+text-align: center;
+}
+.print-note {
+margin-top: 12px;
+border: 1px solid #000;
+padding: 8px;
+min-height: 50px;
+font-size: 11px;
+}
+.print-signature {
+display: flex !important;
+justify-content: space-between;
+margin-top: 35px;
+text-align: center;
+font-size: 11px;
+}
+.signature-box {
+width: 30%;
+}
+.signature-space {
+height: 60px;
+}
+.no-print {
+display: none !important;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- =====================================================
+HEADER
+===================================================== -->
+<div class="header">
+<h2>MÁY CƯA ỐNG SỐ 3</h2>
+<p>
+HỒ SƠ & SỔ NHẬT KÝ THIẾT BỊ
+</p>
+</div>
+<!-- =====================================================
+MỤC 1
+===================================================== -->
+<div class="accordion-item">
+<button class="accordion-header">
+1. THÔNG SỐ KỸ THUẬT
+</button>
+<div class="accordion-content">
+<div class="content-body">
+<table class="tech-specs">
+<tr>
+<td>Tên thiết bị</td>
+<td>Máy Cưa Ống</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>SH-330ER</td>
+</tr>
+<tr>
+<td>Năm sản xuất</td>
+<td>2005</td>
+</tr>
+<tr>
+<td>Nhà sản xuất</td>
+<td>SINGULAR</td>
+</tr>
+<tr>
+<td>Công suất hoạt động</td>
+<td></td>
+</tr>
+<tr>
+<td>Điện áp sử dụng</td>
+<td>380V 50Hz/60Hz</td>
+</tr>
+<tr>
+<td>Đường kính ống cắt</td>
+<td>đến ống 600mm</td>
+</tr>
+<tr>
+<td>Góc cắt</td>
+<td></td>
+</tr>
+<tr>
+<td>Độ dày ống</td>
+<td></td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<!-- =====================================================
+MỤC 2
+===================================================== -->
+<div class="accordion-item">
+<button class="accordion-header">
+2. HƯỚNG DẪN SỬ DỤNG
+</button>
+<div class="accordion-content">
+<div class="content-body">
+<p style="
+margin-bottom:12px;
+font-weight:bold;
+color:#555;
+">
+Sơ đồ & Hướng dẫn vận hành thiết bị:
+</p>
+<div style="
+text-align:center;
+background-color:#fafafa;
+padding:10px;
+border:1px solid #ddd;
+border-radius:4px;
+">
+<img
+src="vanhanhmaycua.jpg"
+alt="Hướng dẫn sử dụng thiết bị"
+style="
+max-width:100%;
+height:auto;
+border-radius:4px;
+cursor:pointer;
+"
+onclick="window.open(this.src,'_blank')"
+title="Nhấp vào ảnh để xem phóng to"
+>
+<p style="
+font-size:12px;
+color:#777;
+margin-top:8px;
+">
+<i>
+Nhấp trực tiếp vào ảnh để mở xem hình phóng to
+</i>
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- =====================================================
+MỤC 3
+===================================================== -->
+<div class="accordion-item">
+<button class="accordion-header">
+3. NHẬT KÝ BẢO QUẢN THIẾT BỊ
+(THEO TUẦN & THÁNG)
+</button>
+<div class="accordion-content">
+<div class="content-body">
+<!-- THÔNG TIN NGƯỜI KIỂM TRA -->
+<div class="status-guide">
+<div>
+<span>
+<strong>
+Người kiểm tra:
+</strong>
+<b style="color:#0056b3;">
+NGUYỄN THANH DƯƠNG
+</b>
+</span>
+<span style="
+margin-left:15px;
+border-left:1px solid #b8daff;
+padding-left:15px;
+">
+<strong style="color:green;">
+☑ : ĐẠT
+</strong>
+|
+<strong style="color:red;">
+☐ : KHÔNG ĐẠT
+</strong>
+</span>
+</div>
+<span
+id="autoSaveNotify"
+class="save-indicator"
+>
+✓ Đã tự động lưu
+</span>
+</div>
+<!-- ĐIỀU KHIỂN TUẦN -->
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+flex-wrap:wrap;
+gap:10px;
+">
+<h4 style="color:#004085;">
+📌 Nhật ký bảo quản -
+<select
+id="weekSelect"
+style="
+width:auto;
+display:inline-block;
+padding:4px 8px;
+font-weight:bold;
+color:#004085;
+"
+onchange="loadWeekData()"
+>
+</select>
+</h4>
+<div>
+<button
+class="btn"
+style="
+background-color:#6c757d;
+margin-right:5px;
+"
+onclick="resetWeekData()"
+>
+🔄 Làm mới tuần này
+</button>
+<button
+class="btn"
+style="
+background-color:#28a745;
+margin:0;
+"
+onclick="archiveCurrentWeek()"
+>
+💾 Lưu Tuần vào Bảng Tổng Hợp Tháng
+</button>
+</div>
+</div>
+<!-- =====================================================
+BẢNG NHẬT KÝ
+===================================================== -->
+<div style="
+overflow-x:auto;
+">
+<table
+id="weeklyTable"
+style="min-width:800px;"
+>
+<thead>
+<tr>
+<th style="width:40px;">
+STT
+</th>
+<th>
+Nội dung kiểm tra
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T2
+<br>
+<small id="date_T2">
+</small>
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T3
+<br>
+<small id="date_T3">
+</small>
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T4
+<br>
+<small id="date_T4">
+</small>
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T5
+<br>
+<small id="date_T5">
+</small>
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T6
+<br>
+<small id="date_T6">
+</small>
+</th>
+<th
+class="day-header"
+style="width:90px;"
+>
+T7
+<br>
+<small id="date_T7">
+</small>
+</th>
+</tr>
+</thead>
+<tbody>
+<!-- 1 -->
+<tr>
+<td style="text-align:center;">
+1
+</td>
+<td>
+Máy có hướng dẫn vận hành không?
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+</tr>
+<!-- 2 -->
+<tr>
+<td style="text-align:center;">
+2
+</td>
+<td>
+Kiểm tra thùng dầu và duy trì mức dầu trên 2/3
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 3 -->
+<tr>
+<td style="text-align:center;">
+3
+</td>
+<td>
+Dây điện không sờn rách, hở; công tắc nhạy, dễ thao tác
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 4 -->
+<tr>
+<td style="text-align:center;">
+4
+</td>
+<td>
+Các nút điều khiển có nhạy, dễ thao tác
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 5 -->
+<tr>
+<td style="text-align:center;">
+5
+</td>
+<td>
+Động cơ của máy có hoạt động tốt
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 6 -->
+<tr>
+<td style="text-align:center;">
+6
+</td>
+<td>
+Máy có trang bị Aptomat bảo vệ
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 7 -->
+<tr>
+<td style="text-align:center;">
+7
+</td>
+<td>
+Các ống thủy lực có bị xì dầu không
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 8 -->
+<tr>
+<td style="text-align:center;">
+8
+</td>
+<td>
+Cơ cấu kẹp, uốn có hoạt động tốt
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 9 -->
+<tr>
+<td style="text-align:center;">
+9
+</td>
+<td>
+Máy hoạt động êm, không rung
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 10 -->
+<tr>
+<td style="text-align:center;">
+10
+</td>
+<td>
+Mặt bằng xung quanh có ngăn nắp
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+<td style="text-align:center;">
+<input type="checkbox" onchange="autoSaveData()">
+</td>
+</tr>
+<!-- 11 -->
+<tr style="background-color:#fff3cd;">
+<td style="
+text-align:center;
+font-weight:bold;
+">
+11
+</td>
+<td style="font-weight:bold;">
+Vệ sinh bảo dưỡng tổng thể cuối tuần
+</td>
+<td
+colspan="5"
+style="
+text-align:center;
+color:#856404;
+font-size:12px;
+"
+>
+(Thực hiện vào Thứ 7)
+</td>
+<td style="text-align:center;">
+<input
+type="checkbox"
+onchange="autoSaveData()"
+>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- =====================================================
+NÚT IN / XUẤT FILE
+===================================================== -->
+<div
+class="no-print"
+style="
+margin-top:15px;
+padding:12px;
+background:#eef6ff;
+border:1px solid #b8daff;
+border-radius:6px;
+"
+>
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+">
+<div>
+<strong style="color:#004085;">
+📄 Xuất nhật ký tuần
+</strong>
+<div style="
+font-size:12px;
+color:#666;
+margin-top:3px;
+">
+Xuất đúng tuần đang được chọn
+để lưu hồ sơ hoặc in giấy.
+</div>
+</div>
+<div>
+<button
+class="btn"
+style="background:#dc3545;"
+onclick="printCurrentWeek()"
+>
+🖨️ In nhật ký tuần
+</button>
+<button
+class="btn"
+style="background:#198754;"
+onclick="exportCurrentWeekHTML()"
+>
+📄 Xuất file tuần
+</button>
+</div>
+</div>
+</div>
+<!-- =====================================================
+GHI CHÚ
+===================================================== -->
+<div style="margin-top:15px;">
+<label
+for="weekly_note"
+style="
+font-weight:bold;
+display:block;
+margin-bottom:5px;
+"
+>
+📝 Ghi chú bất thường /
+Thiết bị hỏng trong tuần:
+</label>
+<input
+type="text"
+id="weekly_note"
+placeholder="
+Nhập ghi chú hoặc thiết bị hư hỏng
+(nếu có)...
+"
+oninput="autoSaveData()"
+>
+</div>
+<!-- =====================================================
+KHO TỔNG HỢP THÁNG
+===================================================== -->
+<div style="
+margin-top:25px;
+border-top:2px dashed #ccc;
+padding-top:15px;
+">
+<h4 style="
+color:#555;
+margin-bottom:10px;
+">
+📁 KHO TỔNG HỢP BẢO QUẢN THEO THÁNG
+</h4>
+<div id="archiveContainer">
+<div
+class="archive-card"
+style="
+border:1px solid #ddd;
+margin-bottom:10px;
+border-radius:4px;
+overflow:hidden;
+"
+>
+<div style="
+background:#f8f9fa;
+padding:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+">
+<summary
+style="
+font-weight:bold;
+cursor:pointer;
+color:#0056b3;
+"
+onclick="toggleArchive(this)"
+>
+▶ 📅 Bảng tổng hợp Bảo quản -
+<span
+id="currentMonthTitle"
+class="month-title"
+>
+Tháng ...
+</span>
+</summary>
+<button
+onclick="deleteArchive(this)"
+style="
+background:#dc3545;
+color:white;
+border:none;
+padding:4px 10px;
+border-radius:3px;
+cursor:pointer;
+font-size:12px;
+"
+>
+🗑️ Xóa toàn bộ bảng tháng
+</button>
+</div>
+<div
+class="archive-body"
+style="
+display:none;
+padding:10px;
+background:#fff;
+overflow-x:auto;
+"
+>
+<table style="
+width:100%;
+border-collapse:collapse;
+min-width:550px;
+">
+<thead>
+<tr style="
+background-color:#e9ecef;
+">
+<th style="width:100px;">
+Tuần
+</th>
+<th
+style="
+width:120px;
+text-align:center;
+"
+>
+Đánh giá
+</th>
+<th>
+Ghi chú / Phát sinh
+</th>
+<th
+style="
+width:110px;
+text-align:center;
+"
+>
+Ngày lưu
+</th>
+<th
+style="
+width:70px;
+text-align:center;
+"
+>
+Thao tác
+</th>
+</tr>
+</thead>
+<tbody id="currentMonthArchiveBody">
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =====================================================
+MỤC 4
+===================================================== -->
+<div class="accordion-item">
+<button class="accordion-header">
+4. NHẬT KÝ SỬA CHỮA & BẢO DƯỠNG
+</button>
+<div class="accordion-content">
+<div class="content-body">
+<div class="repair-form-box">
+<h4 style="
+color:#004085;
+margin-bottom:12px;
+">
+🛠️ Thêm lượt sửa chữa / Bảo dưỡng mới
+</h4>
+<div class="repair-grid">
+<div>
+<label style="
+font-weight:bold;
+font-size:12px;
+display:block;
+margin-bottom:4px;
+">
+📅 Ngày báo sửa:
+</label>
+<input
+type="date"
+id="repair_date_input"
+>
+</div>
+<div>
+<label style="
+font-weight:bold;
+font-size:12px;
+display:block;
+margin-bottom:4px;
+">
+👤 Người thực hiện /
+Đơn vị sửa:
+</label>
+<input
+type="text"
+id="repair_person_input"
+placeholder="Tên thợ hoặc đơn vị..."
+>
+</div>
+<div>
+<label style="
+font-weight:bold;
+font-size:12px;
+display:block;
+margin-bottom:4px;
+">
+📌 Trạng thái hiện tại:
+</label>
+<select
+id="repair_status_input"
+onchange="toggleFormCompletionDate()"
+>
+<option
+value="Đang sửa"
+selected
+>
+🟠 Đang sửa chữa
+</option>
+<option value="Đã sửa">
+🟢 Đã hoàn thành
+</option>
+</select>
+</div>
+<div
+id="completion_date_group"
+style="display:none;"
+>
+<label style="
+font-weight:bold;
+font-size:12px;
+display:block;
+margin-bottom:4px;
+color:#155724;
+">
+✅ Ngày hoàn thành:
+</label>
+<input
+type="date"
+id="repair_complete_date_input"
+>
+</div>
+</div>
+<div style="margin-bottom:12px;">
+<label style="
+font-weight:bold;
+font-size:12px;
+display:block;
+margin-bottom:4px;
+">
+📝 Nội dung sự cố &
+Phương án sửa chữa:
+</label>
+<textarea
+id="repair_content_input"
+rows="2"
+placeholder="
+Mô tả chi tiết hỏng hóc,
+linh kiện thay thế,
+nguyên nhân...
+"
+></textarea>
+</div>
+<button
+class="btn"
+style="
+background-color:#28a745;
+margin-top:5px;
+"
+onclick="saveRepairLog()"
+>
+➕ Lưu Lượt Sửa Chữa Này
+</button>
+</div>
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+">
+<h4 style="color:#333;">
+📋 Danh sách nhật ký đã ghi nhận
+(<span id="repair_count">0</span>)
+</h4>
+<button
+style="
+background:none;
+border:none;
+color:#dc3545;
+font-size:12px;
+cursor:pointer;
+"
+onclick="clearAllRepairs()"
+>
+🗑️ Xóa tất cả
+</button>
+</div>
+<div id="repairListContainer">
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =====================================================
+KHU VỰC DÙNG ĐỂ IN
+===================================================== -->
+<div id="printArea">
+<div class="print-header">
+<h2>
+HỒ SƠ & SỔ NHẬT KÝ THIẾT BỊ
+</h2>
+<h3>
+NHẬT KÝ BẢO QUẢN
+MÁY UỐN ỐNG SỐ 4
+</h3>
+<div class="print-info">
+<span>
+<strong>
+Model:
+</strong>
+97 NCF 200
+</span>
+<span>
+<strong>
+Nhà sản xuất:
+</strong>
+Shuz Tung
+</span>
+<span>
+<strong>
+Tuần:
+</strong>
+<span id="printWeek">
+</span>
+</span>
+</div>
+<div class="print-info">
+<span>
+<strong>
+Người kiểm tra:
+</strong>
+<span id="printInspector">
+</span>
+</span>
+<span>
+<strong>
+Thời gian:
+</strong>
+<span id="printDateRange">
+</span>
+</span>
+</div>
+</div>
+<table id="printWeeklyTable">
+</table>
+<div class="print-note">
+<strong>
+Ghi chú bất thường /
+Thiết bị hỏng trong tuần:
+</strong>
+<div
+id="printNote"
+style="margin-top:8px;"
+>
+</div>
+</div>
+<div class="print-signature">
+<div class="signature-box">
+<strong>
+NGƯỜI THỰC HIỆN
+</strong>
+<div class="signature-space">
+</div>
+Ký, ghi rõ họ tên
+</div>
+<div class="signature-box">
+<strong>
+NGƯỜI KIỂM TRA
+</strong>
+<div class="signature-space">
+</div>
+<span id="printInspectorSignature">
+</span>
+</div>
+<div class="signature-box">
+<strong>
+PHỤ TRÁCH THIẾT BỊ
+</strong>
+<div class="signature-space">
+</div>
+Ký, ghi rõ họ tên
+</div>
+</div>
+</div>
+<script>
+/* =========================================================
+CẤU HÌNH
+========================================================= */
+const FIXED_INSPECTOR_NAME =
+"Lê Văn Đại";
+/* =========================================================
+TÍNH TUẦN
+========================================================= */
+function getWeekNumber(d) {
+const date =
+new Date(
+Date.UTC(
+d.getFullYear(),
+d.getMonth(),
+d.getDate()
+)
+);
+const dayNum =
+date.getUTCDay() || 7;
+date.setUTCDate(
+date.getUTCDate() +
+4 -
+dayNum
+);
+const yearStart =
+new Date(
+Date.UTC(
+date.getUTCFullYear(),
+0,
+1
+)
+);
+return Math.ceil(
+(
+(
+date -
+yearStart
+) /
+86400000
++ 1
+) / 7
+);
+}
+/* =========================================================
+LẤY NGÀY THỨ HAI CỦA TUẦN
+========================================================= */
+function getMondayOfWeek(year, week) {
+const simple =
+new Date(
+year,
+0,
+1 +
+(week - 1) * 7
+);
+const day =
+simple.getDay();
+const monday =
+new Date(simple);
+if (day === 0) {
+monday.setDate(
+simple.getDate() - 6
+);
+} else {
+monday.setDate(
+simple.getDate() -
+day +
+1
+);
+}
+return monday;
+}
+/* =========================================================
+ĐỊNH DẠNG NGÀY
+========================================================= */
+function formatDateDisplay(date) {
+const day =
+String(
+date.getDate()
+).padStart(2, "0");
+const month =
+String(
+date.getMonth() + 1
+).padStart(2, "0");
+const year =
+date.getFullYear();
+return `${day}/${month}/${year}`;
+}
+/* =========================================================
+ĐỊNH DẠNG NGÀY VIỆT NAM
+========================================================= */
+function formatDateVN(dateStr) {
+if (!dateStr)
+return "";
+const parts =
+dateStr.split("-");
+if (parts.length === 3) {
+return `
+${parts[2]}/
+${parts[1]}/
+${parts[0]}
+`.replace(/\s/g, "");
+}
+return dateStr;
+}
+/* =========================================================
+CẬP NHẬT NGÀY T2 - T7
+========================================================= */
+function updateWeekDates() {
+const selectedWeek =
+document.getElementById(
+"weekSelect"
+).value;
+if (!selectedWeek)
+return;
+const weekNumber =
+parseInt(
+selectedWeek.replace(
+"Tuần ",
+""
+)
+);
+const currentYear =
+new Date().getFullYear();
+const monday =
+getMondayOfWeek(
+currentYear,
+weekNumber
+);
+const dayIds = [
+"date_T2",
+"date_T3",
+"date_T4",
+"date_T5",
+"date_T6",
+"date_T7"
+];
+for (
+let i = 0;
+i < 6;
+i++
+) {
+const date =
+new Date(monday);
+date.setDate(
+monday.getDate() + i
+);
+const element =
+document.getElementById(
+dayIds[i]
+);
+if (element) {
+element.innerText =
+formatDateDisplay(date);
+}
+}
+}
+/* =========================================================
+KHỞI TẠO
+========================================================= */
+window.addEventListener(
+"DOMContentLoaded",
+() => {
+const today =
+new Date();
+const currentWeek =
+getWeekNumber(today);
+/* THÁNG */
+const monthStr =
+String(
+today.getMonth() + 1
+).padStart(2, "0");
+const yearStr =
+today.getFullYear();
+const monthTitle =
+document.getElementById(
+"currentMonthTitle"
+);
+if (monthTitle) {
+monthTitle.innerText =
+`Tháng ${monthStr}/${yearStr}`;
+}
+/* NGÀY SỬA CHỮA */
+const dateTodayStr =
+today
+.toISOString()
+.split("T")[0];
+document.getElementById(
+"repair_date_input"
+).value =
+dateTodayStr;
+/* DANH SÁCH 52 TUẦN */
+const weekSelect =
+document.getElementById(
+"weekSelect"
+);
+weekSelect.innerHTML = "";
+for (
+let i = 1;
+i <= 52;
+i++
+) {
+const weekNumStr =
+i < 10
+? `0${i}`
+: `${i}`;
+const option =
+document.createElement(
+"option"
+);
+option.value =
+`Tuần ${weekNumStr}`;
+option.textContent =
+`Tuần ${weekNumStr}`;
+if (
+i === currentWeek
+) {
+option.selected =
+true;
+}
+weekSelect.appendChild(
+option
+);
+}
+/* LOAD */
+loadWeekData();
+loadMonthlyArchive();
+loadRepairLogs();
+}
+);
+/* =========================================================
+TỰ ĐỘNG LƯU NHẬT KÝ TUẦN
+========================================================= */
+function autoSaveData() {
+const currentWeekKey =
+"MaintenanceData_" +
+document.getElementById(
+"weekSelect"
+).value;
+const checkboxes = [];
+document
+.querySelectorAll(
+"#weeklyTable tbody input[type='checkbox']"
+)
+.forEach(
+cb => {
+checkboxes.push(
+cb.checked
+);
+}
+);
+const note =
+document.getElementById(
+"weekly_note"
+).value;
+const dataToSave = {
+inspector:
+FIXED_INSPECTOR_NAME,
+checkboxes:
+checkboxes,
+note:
+note
+};
+localStorage.setItem(
+currentWeekKey,
+JSON.stringify(
+dataToSave
+)
+);
+const notify =
+document.getElementById(
+"autoSaveNotify"
+);
+notify.style.opacity =
+"1";
+setTimeout(
+() => {
+notify.style.opacity =
+"0";
+},
+1500
+);
+}
+/* =========================================================
+LOAD DỮ LIỆU TUẦN
+========================================================= */
+function loadWeekData() {
+const currentWeekKey =
+"MaintenanceData_" +
+document.getElementById(
+"weekSelect"
+).value;
+const saved =
+localStorage.getItem(
+currentWeekKey
+);
+document
+.querySelectorAll(
+"#weeklyTable input[type='checkbox']"
+)
+.forEach(
+cb =>
+cb.checked = false
+);
+document.getElementById(
+"weekly_note"
+).value = "";
+if (saved) {
+const data =
+JSON.parse(saved);
+if (data.checkboxes) {
+const cbList =
+document.querySelectorAll(
+"#weeklyTable tbody input[type='checkbox']"
+);
+data.checkboxes.forEach(
+(state, idx) => {
+if (cbList[idx]) {
+cbList[idx].checked =
+state;
+}
+}
+);
+}
+if (data.note) {
+document.getElementById(
+"weekly_note"
+).value =
+data.note;
+}
+}
+updateWeekDates();
+}
+/* =========================================================
+RESET TUẦN
+========================================================= */
+function resetWeekData() {
+if (
+confirm(
+"Bạn có muốn xóa dữ liệu đã lưu của tuần này để nhập lại từ đầu không?"
+)
+) {
+const currentWeekKey =
+"MaintenanceData_" +
+document.getElementById(
+"weekSelect"
+).value;
+localStorage.removeItem(
+currentWeekKey
+);
+loadWeekData();
+}
+}
+/* =========================================================
+LƯU TỔNG HỢP THÁNG
+========================================================= */
+function archiveCurrentWeek() {
+const week =
+document.getElementById(
+"weekSelect"
+).value;
+const userNote =
+document.getElementById(
+"weekly_note"
+).value.trim();
+const daysName = [
+"T2",
+"T3",
+"T4",
+"T5",
+"T6",
+"T7"
+];
+let failedItems = [];
+const rows =
+document.querySelectorAll(
+"#weeklyTable tbody tr"
+);
+for (
+let i = 0;
+i < rows.length;
+i++
+) {
+const row =
+rows[i];
+const stt =
+row.cells[0]
+.innerText
+.trim();
+const checkboxes =
+row.querySelectorAll(
+"input[type='checkbox']"
+);
+checkboxes.forEach(
+(cb, colIndex) => {
+if (!cb.checked) {
+const dayName =
+checkboxes.length === 1
+? "T7"
+: daysName[colIndex];
+failedItems.push(
+`Mục ${stt} (${dayName})`
+);
+}
+}
+);
+}
+let statusText = "";
+let statusColor = "";
+let autoNote = "";
+if (
+failedItems.length === 0
+) {
+statusText =
+"Đạt";
+statusColor =
+"green";
+autoNote =
+userNote ||
+"Tất cả các mục đều ĐẠT";
+} else {
+statusText =
+"Không đạt";
+statusColor =
+"red";
+const failSummary =
+`Chưa tích/Chưa đạt tại [${failedItems.join(", ")}]`;
+autoNote =
+userNote
+? `${userNote} | ${failSummary}`
+: failSummary;
+}
+const today =
+new Date();
+const dateStr =
+String(
+today.getDate()
+).padStart(2, "0")
++ "/"
++
+String(
+today.getMonth() + 1
+).padStart(2, "0")
++ "/"
++
+today.getFullYear();
+const archiveData = {
+week:
+week,
+statusText:
+statusText,
+statusColor:
+statusColor,
+note:
+autoNote,
+dateStr:
+dateStr
+};
+let currentArchiveList =
+JSON.parse(
+localStorage.getItem(
+"MonthlyArchiveData"
+) || "[]"
+);
+const existingIdx =
+currentArchiveList.findIndex(
+item =>
+item.week === week
+);
+if (
+existingIdx !== -1
+) {
+currentArchiveList[
+existingIdx
+] =
+archiveData;
+} else {
+currentArchiveList.push(
+archiveData
+);
+}
+localStorage.setItem(
+"MonthlyArchiveData",
+JSON.stringify(
+currentArchiveList
+)
+);
+renderMonthlyArchiveTable(
+currentArchiveList
+);
+alert(
+`Đã lưu thành công dữ liệu ${week} vào Kho tổng hợp Tháng!`
+);
+}
+/* =========================================================
+HIỂN THỊ TỔNG HỢP THÁNG
+========================================================= */
+function renderMonthlyArchiveTable(list) {
+const tbody =
+document.getElementById(
+"currentMonthArchiveBody"
+);
+tbody.innerHTML = "";
+if (
+list.length === 0
+) {
+tbody.innerHTML = `
+<tr>
+<td
+colspan="5"
+style="
+text-align:center;
+color:#888;
+padding:10px;
+"
+>
+Chưa có dữ liệu tuần nào
+được lưu vào tháng.
+</td>
+</tr>
+`;
+refreshAccordionHeight(
+tbody
+);
+return;
+}
+list.forEach(
+item => {
+const row =
+document.createElement(
+"tr"
+);
+row.innerHTML = `
+<td
+style="
+font-weight:bold;
+color:#004085;
+text-align:center;
+"
+>
+${item.week}
+</td>
+<td style="
+text-align:center;
+">
+<span style="
+color:${item.statusColor};
+font-weight:bold;
+">
+${item.statusText}
+</span>
+</td>
+<td
+style="
+font-size:12px;
+"
+>
+${item.note}
+</td>
+<td
+style="
+text-align:center;
+font-size:12px;
+"
+>
+${item.dateStr}
+</td>
+<td
+style="
+text-align:center;
+"
+>
+<button
+onclick="
+deleteSingleWeekArchive(
+'${item.week}'
+)
+"
+style="
+background:#dc3545;
+color:white;
+border:none;
+padding:3px 8px;
+border-radius:3px;
+cursor:pointer;
+font-size:11px;
+"
+>
+🗑️
+</button>
+</td>
+`;
+tbody.appendChild(
+row
+);
+}
+);
+refreshAccordionHeight(
+tbody
+);
+}
+/* =========================================================
+XÓA MỘT TUẦN
+========================================================= */
+function deleteSingleWeekArchive(
+weekName
+) {
+if (
+confirm(
+`Bạn có chắc muốn xóa dữ liệu đã tổng hợp của ${weekName} không?`
+)
+) {
+let list =
+JSON.parse(
+localStorage.getItem(
+"MonthlyArchiveData"
+) || "[]"
+);
+list =
+list.filter(
+item =>
+item.week !== weekName
+);
+localStorage.setItem(
+"MonthlyArchiveData",
+JSON.stringify(
+list
+)
+);
+renderMonthlyArchiveTable(
+list
+);
+}
+}
+/* =========================================================
+LOAD KHO THÁNG
+========================================================= */
+function loadMonthlyArchive() {
+const list =
+JSON.parse(
+localStorage.getItem(
+"MonthlyArchiveData"
+) || "[]"
+);
+renderMonthlyArchiveTable(
+list
+);
+}
+/* =========================================================
+SỬA CHỮA - HIỆN NGÀY HOÀN THÀNH
+========================================================= */
+function toggleFormCompletionDate() {
+const status =
+document.getElementById(
+"repair_status_input"
+).value;
+const group =
+document.getElementById(
+"completion_date_group"
+);
+if (
+status === "Đã sửa"
+) {
+group.style.display =
+"block";
+if (
+!document.getElementById(
+"repair_complete_date_input"
+).value
+) {
+document.getElementById(
+"repair_complete_date_input"
+).value =
+new Date()
+.toISOString()
+.split("T")[0];
+}
+} else {
+group.style.display =
+"none";
+}
+}
+/* =========================================================
+LƯU NHẬT KÝ SỬA CHỮA
+========================================================= */
+function saveRepairLog() {
+const startDate =
+document.getElementById(
+"repair_date_input"
+).value;
+const person =
+document.getElementById(
+"repair_person_input"
+).value.trim()
+||
+"Chưa ghi nhận";
+const status =
+document.getElementById(
+"repair_status_input"
+).value;
+const completeDate =
+document.getElementById(
+"repair_complete_date_input"
+).value;
+const content =
+document.getElementById(
+"repair_content_input"
+).value.trim();
+if (!content) {
+alert(
+"Vui lòng nhập nội dung sự cố / sửa chữa!"
+);
+document.getElementById(
+"repair_content_input"
+).focus();
+return;
+}
+const logItem = {
+id:
+Date.now(),
+startDate:
+formatDateVN(startDate),
+person:
+person,
+status:
+status,
+completeDate:
+status === "Đã sửa"
+? formatDateVN(
+completeDate
+)
+: "",
+content:
+content
+};
+let repairLogs =
+JSON.parse(
+localStorage.getItem(
+"DeviceRepairLogs"
+) || "[]"
+);
+repairLogs.unshift(
+logItem
+);
+localStorage.setItem(
+"DeviceRepairLogs",
+JSON.stringify(
+repairLogs
+)
+);
+document.getElementById(
+"repair_content_input"
+).value = "";
+document.getElementById(
+"repair_person_input"
+).value = "";
+document.getElementById(
+"repair_status_input"
+).value =
+"Đang sửa";
+toggleFormCompletionDate();
+renderRepairLogs(
+repairLogs
+);
+alert(
+"Đã ghi nhận lượt sửa chữa thành công!"
+);
+}
+/* =========================================================
+HIỂN THỊ NHẬT KÝ SỬA CHỮA
+========================================================= */
+function renderRepairLogs(logs) {
+const container =
+document.getElementById(
+"repairListContainer"
+);
+document.getElementById(
+"repair_count"
+).innerText =
+logs.length;
+container.innerHTML = "";
+if (
+logs.length === 0
+) {
+container.innerHTML = `
+<div style="
+text-align:center;
+color:#888;
+padding:20px;
+border:1px dashed #ccc;
+border-radius:4px;
+">
+Chưa có nhật ký sửa chữa nào được lưu.
+</div>
+`;
+refreshAccordionHeight(
+container
+);
+return;
+}
+logs.forEach(
+item => {
+const isDone =
+item.status === "Đã sửa";
+const statusBadge =
+isDone
+?
+`
+<span class="
+badge-status
+status-done
+">
+🟢 Đã sửa xong
+(${item.completeDate})
+</span>
+`
+:
+`
+<span class="
+badge-status
+status-pending
+">
+🟠 Đang sửa chữa
+</span>
+`;
+const card =
+document.createElement(
+"div"
+);
+card.className =
+"repair-card";
+card.innerHTML = `
+<div
+class="repair-card-header"
+>
+<div>
+<strong style="
+color:#004085;
+font-size:14px;
+">
+📅 Ngày báo sửa:
+${item.startDate}
+</strong>
+<span style="
+font-size:12px;
+color:#666;
+margin-left:10px;
+">
+👤 Người làm:
+<b>
+${item.person}
+</b>
+</span>
+</div>
+<div>
+${statusBadge}
+<button
+onclick="
+toggleSingleRepairStatus(
+${item.id}
+)
+"
+style="
+background:#17a2b8;
+color:white;
+border:none;
+padding:3px 8px;
+border-radius:3px;
+font-size:11px;
+cursor:pointer;
+margin-left:5px;
+"
+>
+🔄 Đổi Trạng Thái
+</button>
+<button
+onclick="
+deleteRepairItem(
+${item.id}
+)
+"
+style="
+background:#dc3545;
+color:white;
+border:none;
+padding:3px 8px;
+border-radius:3px;
+font-size:11px;
+cursor:pointer;
+margin-left:2px;
+"
+>
+🗑️ Xóa
+</button>
+</div>
+</div>
+<div style="
+font-size:13px;
+color:#333;
+line-height:1.5;
+white-space:pre-wrap;
+background:#fafafa;
+padding:8px;
+border-radius:4px;
+">
+<b>Nội dung:</b>
+${item.content}
+</div>
+`;
+container.appendChild(
+card
+);
+}
+);
+refreshAccordionHeight(
+container
+);
+}
+/* =========================================================
+ĐỔI TRẠNG THÁI SỬA CHỮA
+========================================================= */
+function toggleSingleRepairStatus(
+id
+) {
+let repairLogs =
+JSON.parse(
+localStorage.getItem(
+"DeviceRepairLogs"
+) || "[]"
+);
+const item =
+repairLogs.find(
+x => x.id === id
+);
+if (item) {
+if (
+item.status === "Đang sửa"
+) {
+item.status =
+"Đã sửa";
+const today =
+new Date();
+item.completeDate =
+String(
+today.getDate()
+).padStart(2, "0")
++ "/"
++
+String(
+today.getMonth() + 1
+).padStart(2, "0")
++ "/"
++
+today.getFullYear();
+} else {
+item.status =
+"Đang sửa";
+item.completeDate =
+"";
+}
+localStorage.setItem(
+"DeviceRepairLogs",
+JSON.stringify(
+repairLogs
+)
+);
+renderRepairLogs(
+repairLogs
+);
+}
+}
+/* =========================================================
+XÓA MỘT NHẬT KÝ SỬA CHỮA
+========================================================= */
+function deleteRepairItem(id) {
+if (
+confirm(
+"Bạn có chắc muốn xóa lượt sửa chữa này không?"
+)
+) {
+let repairLogs =
+JSON.parse(
+localStorage.getItem(
+"DeviceRepairLogs"
+) || "[]"
+);
+repairLogs =
+repairLogs.filter(
+x => x.id !== id
+);
+localStorage.setItem(
+"DeviceRepairLogs",
+JSON.stringify(
+repairLogs
+)
+);
+renderRepairLogs(
+repairLogs
+);
+}
+}
+/* =========================================================
+XÓA TẤT CẢ SỬA CHỮA
+========================================================= */
+function clearAllRepairs() {
+if (
+confirm(
+"Bạn có chắc muốn xóa toàn bộ danh sách nhật ký sửa chữa không?"
+)
+) {
+localStorage.removeItem(
+"DeviceRepairLogs"
+);
+renderRepairLogs(
+[]
+);
+}
+}
+/* =========================================================
+LOAD NHẬT KÝ SỬA CHỮA
+======================================================== */
+function loadRepairLogs() {
+const logs =
+JSON.parse(
+localStorage.getItem(
+"DeviceRepairLogs"
+) || "[]"
+);
+renderRepairLogs(
+logs
+);
+}
+/* =========================================================
+CHUẨN BỊ DỮ LIỆU IN
+========================================================= */
+function preparePrintWeek() {
+const week =
+document.getElementById(
+"weekSelect"
+).value;
+const weekNumber =
+parseInt(
+week.replace(
+"Tuần ",
+""
+)
+);
+const year =
+new Date().getFullYear();
+const monday =
+getMondayOfWeek(
+year,
+weekNumber
+);
+const saturday =
+new Date(monday);
+saturday.setDate(
+monday.getDate() + 5
+);
+document.getElementById(
+"printWeek"
+).innerText =
+`${week} / ${year}`;
+document.getElementById(
+"printInspector"
+).innerText =
+FIXED_INSPECTOR_NAME;
+document.getElementById(
+"printInspectorSignature"
+).innerText =
+FIXED_INSPECTOR_NAME;
+document.getElementById(
+"printDateRange"
+).innerText =
+formatDateDisplay(
+monday
+)
++
+" - "
++
+formatDateDisplay(
+saturday
+);
+/* =====================================================
+TẠO BẢNG IN
+===================================================== */
+const sourceTable =
+document.getElementById(
+"weeklyTable"
+);
+const printTable =
+document.getElementById(
+"printWeeklyTable"
+);
+printTable.innerHTML = "";
+/* HEADER */
+const sourceHeader =
+sourceTable.querySelector(
+"thead tr"
+);
+const newHeader =
+sourceHeader.cloneNode(
+true
+);
+const printThead =
+document.createElement(
+"thead"
+);
+printThead.appendChild(
+newHeader
+);
+printTable.appendChild(
+printThead
+);
+/* BODY */
+const tbody =
+document.createElement(
+"tbody"
+);
+const sourceRows =
+sourceTable.querySelectorAll(
+"tbody tr"
+);
+sourceRows.forEach(
+sourceRow => {
+const row =
+document.createElement(
+"tr"
+);
+const cells =
+sourceRow.querySelectorAll(
+"td"
+);
+cells.forEach(
+cell => {
+const newCell =
+document.createElement(
+"td"
+);
+const checkbox =
+cell.querySelector(
+"input[type='checkbox']"
+);
+if (checkbox) {
+newCell.innerText =
+checkbox.checked
+? "ĐẠT"
+: "KHÔNG ĐẠT";
+newCell.style.fontWeight =
+"bold";
+} else {
+newCell.innerHTML =
+cell.innerHTML;
+}
+row.appendChild(
+newCell
+);
+}
+);
+tbody.appendChild(
+row
+);
+}
+);
+printTable.appendChild(
+tbody
+);
+/* =====================================================
+GHI CHÚ
+===================================================== */
+const note =
+document.getElementById(
+"weekly_note"
+).value.trim();
+document.getElementById(
+"printNote"
+).innerText =
+note ||
+"Không có phát sinh bất thường.";
+}
+/* =========================================================
+IN NHẬT KÝ TUẦN
+========================================================= */
+function printCurrentWeek() {
+preparePrintWeek();
+const printArea =
+document.getElementById(
+"printArea"
+);
+printArea.style.display =
+"block";
+setTimeout(
+() => {
+window.print();
+setTimeout(
+() => {
+printArea.style.display =
+"none";
+},
+500
+);
+},
+100
+);
+}
+/* =========================================================
+XUẤT FILE HTML THEO TUẦN
+========================================================= */
+function exportCurrentWeekHTML() {
+preparePrintWeek();
+const week =
+document.getElementById(
+"weekSelect"
+).value;
+const year =
+new Date().getFullYear();
+const printArea =
+document.getElementById(
+"printArea"
+);
+const content =
+printArea.innerHTML;
+const html = `
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>
+Nhật ký bảo quản Máy uốn ống số 4 -
+${week}
+</title>
+<style>
+@page {
+size: A4 landscape;
+margin: 10mm;
+}
+body {
+font-family: Arial, sans-serif;
+font-size: 12px;
+color: #000;
+}
+.print-header {
+display: block;
+text-align: center;
+margin-bottom: 15px;
+}
+.print-header h2 {
+font-size: 18px;
+margin-bottom: 5px;
+text-transform: uppercase;
+}
+.print-header h3 {
+font-size: 16px;
+margin-bottom: 12px;
+}
+.print-info {
+display: flex;
+justify-content: space-between;
+font-size: 12px;
+margin-bottom: 7px;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+}
+th,
+td {
+border: 1px solid #000;
+padding: 6px;
+}
+th {
+background: #eee;
+text-align: center;
+}
+td:not(:nth-child(2)) {
+text-align: center;
+}
+.print-note {
+margin-top: 12px;
+border: 1px solid #000;
+padding: 10px;
+min-height: 50px;
+}
+.print-signature {
+display: flex;
+justify-content: space-between;
+margin-top: 40px;
+text-align: center;
+}
+.signature-box {
+width: 30%;
+}
+.signature-space {
+height: 60px;
+}
+</style>
+</head>
+<body>
+${content}
+</body>
+</html>
+`;
+const blob =
+new Blob(
+[html],
+{
+type:
+"text/html;charset=utf-8"
+}
+);
+const url =
+URL.createObjectURL(
+blob
+);
+const link =
+document.createElement(
+"a"
+);
+link.href =
+url;
+link.download =
+`Nhat_ky_bao_quan_May_Uon_Ong_4_${week}_${year}.html`;
+document.body.appendChild(
+link
+);
+link.click();
+document.body.removeChild(
+link
+);
+URL.revokeObjectURL(
+url
+);
+alert(
+`Đã xuất file nhật ký ${week} thành công!`
+);
+}
+/* =========================================================
+ACCORDION
+========================================================= */
+const accHeaders =
+document.querySelectorAll(
+".accordion-header"
+);
+accHeaders.forEach(
+header => {
+header.addEventListener(
+"click",
+function() {
+this.classList.toggle(
+"active"
+);
+const content =
+this.nextElementSibling;
+if (
+content.style.maxHeight
+) {
+content.style.maxHeight =
+null;
+} else {
+content.style.maxHeight =
+content.scrollHeight +
+"px";
+}
+}
+);
+}
+);
+/* =========================================================
+REFRESH ACCORDION
+========================================================= */
+function refreshAccordionHeight(
+element
+) {
+const accordionContent =
+element.closest(
+".accordion-content"
+);
+if (accordionContent) {
+accordionContent.style.maxHeight =
+accordionContent.scrollHeight +
+"px";
+}
+}
+/* =========================================================
+MỞ / ĐÓNG KHO THÁNG
+========================================================= */
+function toggleArchive(element) {
+const body =
+element.parentElement
+.nextElementSibling;
+if (
+body.style.display === "none"
+) {
+body.style.display =
+"block";
+element.innerText =
+element.innerText.replace(
+"▶",
+"▼"
+);
+} else {
+body.style.display =
+"none";
+element.innerText =
+element.innerText.replace(
+"▼",
+"▶"
+);
+}
+refreshAccordionHeight(
+element
+);
+}
+/* =========================================================
+XÓA KHO THÁNG
+========================================================= */
+function deleteArchive(
+buttonElement
+) {
+if (
+confirm(
+"Bạn có chắc chắn muốn xóa toàn bộ kho tổng hợp tháng này không?"
+)
+) {
+localStorage.removeItem(
+"MonthlyArchiveData"
+);
+renderMonthlyArchiveTable(
+[]
+);
+}
+}
+</script>
+</body>
+</html>
